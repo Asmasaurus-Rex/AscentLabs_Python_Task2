@@ -6,44 +6,70 @@ print("Welcome to the music playlist generator!")
 print("Here are some songs you can choose from:")
 for i, song in enumerate(songs):
     print(f"{i + 1}. {song}")
-print("Please select songs by entering their numbers separated by commas (e.g., 1,3,5):")
-while True:
-    selected_songs = input("Your selection (or type 'done' to finish): ")
-    if selected_songs.lower() == "done":
-        break
-    try:
-        indices = [int(num.strip()) - 1 for num in selected_songs.split(",")]
-        for index in indices:
-            if 0 <= index < len(songs):
-                playlist.append(songs[index])
+    
+def add_to_playlist():
+    print("Please select songs by entering their numbers separated by commas (e.g., 1,3,5):")
+    while True:
+        selected_songs = input("Your selection (or type 'done' to finish): ")
+        if selected_songs.lower() == "done":
+            break
+        try:
+            indices = [int(num.strip()) - 1 for num in selected_songs.split(",")]
+            for index in indices:
+                if 0 <= index < len(songs):
+                    playlist.append(songs[index])
+                else:
+                    print(f"Invalid selection: {index + 1}. Please choose a number between 1 and {len(songs)}.")
+        except ValueError:
+            print("Invalid input. Please enter numbers separated by commas.")
+
+def options():
+    print("would you like to 1.Shuffle, 2.Sort(Alphabetically), 3.Find the longest song title, 4.Save or 5.Edit your playlist?(choose any one or quit): ")
+    selection=input()
+    if selection=="quit":
+        return False
+    elif selection=="1":
+        random.shuffle(playlist)
+        print("Your playlist has been shuffled!")
+        for song in playlist:
+            print(f"- {song}")
+    elif selection=="2":
+        playlist.sort()
+        print("Your playlist has been sorted alphabetically!")
+        for song in playlist:
+            print(f"- {song}")
+    elif selection=="3":
+        longest_song = max(playlist, key=len)
+        print(f"The longest song title in your playlist is: {longest_song}")
+    elif selection=="4":
+        with open("playlist.txt", "w") as file:
+            for song in playlist:
+                file.write(f"{song}\n")
+        print("Your playlist has been saved to 'playlist.txt'.")
+    elif selection=="5":
+        print("Editing your playlist...")
+        print("would you like to add or remove a song? (add/remove):")
+        edit_choice=input()
+        if edit_choice.lower()=="add":
+            add_to_playlist()
+        else:
+            print("Please enter the number of the song you want to remove:")
+            for i, song in enumerate(playlist):
+                print(f"{i + 1}. {song}")
+            remove_index=int(input())-1
+            if 0 <= remove_index < len(playlist):
+                removed_song = playlist.pop(remove_index)
+                print(f"{removed_song} has been removed from your playlist.")
             else:
-                print(f"Invalid selection: {index + 1}. Please choose a number between 1 and {len(songs)}.")
-    except ValueError:
-        print("Invalid input. Please enter numbers separated by commas.")
+                print("Invalid selection. No song was removed.")
+
+add_to_playlist()
+
 print("Your playlist has been created! Here are the songs you selected:")
 for song in playlist:
     print(f"- {song}")
-    
-print("Would you like to shuffle your playlist? (yes/no): ")
-shuffle_playlist = input()
-if shuffle_playlist.lower() == "yes":
-    random.shuffle(playlist)
-    print("Your playlist has been shuffled!")
-    for song in playlist:
-        print(f"- {song}")
-sort_playlist = input("Would you like to sort your playlist alphabetically? (yes/no): ")
-if sort_playlist.lower() == "yes":
-    playlist.sort()
-    print("Your playlist has been sorted alphabetically!")
-    for song in playlist:
-        print(f"- {song}")
-print("The song with the longest title is:")
-longest_song = max(playlist, key=len)
-print(f"- {longest_song}")
-print("Do you wish to save your playlist? (yes/no): ")
-save_playlist = input()
-if save_playlist.lower() == "yes":
-    with open("playlist.txt", "w") as file:
-        for song in playlist:
-            file.write(f"{song}\n")
-    print("Your playlist has been saved to 'playlist.txt'.")
+
+while True:
+    if options() == False:
+        print("Thank you for using the playlist generator!")
+        break
