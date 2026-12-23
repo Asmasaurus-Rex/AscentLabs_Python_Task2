@@ -2,6 +2,7 @@ import random
 
 songs =[ "Kal ho na ho", "Fashion", "Tum hi ho", "Jolene", "Tujh mein rab dikhta hai", "Chop Chop Slide", "Duo", "Raabta", "Jeene laga hoon", "Fallen Down"]
 playlist = []
+print("Welcome to the music playlist generator!")
 
 try:
     with open("playlist.txt", "r") as file:
@@ -12,7 +13,6 @@ try:
 except FileNotFoundError:
     print("No previous playlist found. Starting a new one.")
 
-print("Welcome to the music playlist generator!")
 print("Here are some songs you can choose from:")
 for i, song in enumerate(songs):
     print(f"{i + 1}. {song}")
