@@ -91,19 +91,17 @@ def options():
             if len(playlist) == 0:
                 print("Your playlist is empty!")
             else:
-                print("Please enter the number of the song you want to remove:")
-                for i, song in enumerate(playlist):
-                    print(f"{i + 1}. {song}")
-
+                print("Enter the numbers of the songs you want to remove, separated by commas (e.g., 1,3,5):")
                 try:
-                    remove_index=int(input())-1
-                    if 0 <= remove_index < len(playlist):
-                        removed_song = playlist.pop(remove_index)
-                        print(f"{removed_song} has been removed from your playlist.")
-                    else:
-                        print("Invalid selection. No song was removed.")
+                    remove_indices = [int(num.strip()) - 1 for num in input().split(",")]
+                    for index in sorted(set(remove_indices), reverse=True):
+                        if 0 <= index < len(playlist):
+                            removed_song = playlist.pop(index)
+                            print(f"{removed_song} has been removed from your playlist.")
+                        else:
+                            print(f"Invalid selection: {index + 1}. No song was removed.")
                 except ValueError:
-                    print("Invalid input. Please enter a number.")
+                    print("Invalid input. Please enter song numbers separated by commas.")
 
 
 add_to_playlist()
