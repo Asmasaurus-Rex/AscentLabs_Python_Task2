@@ -23,6 +23,9 @@ How to Run
 4. Run it
 
 Sample Output
-<img width="973" height="589" alt="Screenshot 2026-12-21 at 5 44 29 PM" src="https://github.com/user-attachments/assets/53779a90-283d-462e-bae3-8071be178836" />
+<img width="991" height="337" alt="Screenshot 2026-12-24 at 2 45 55 AM" src="https://github.com/user-attachments/assets/70c544a8-2fea-4bf6-a114-7ab15f4a229d" />
+<img width="991" height="307" alt="Screenshot 2026-12-24 at 2 46 30 AM" src="https://github.com/user-attachments/assets/b0367a1f-a9e4-4003-95f6-7c199027afdc" />
+
+
 
 
