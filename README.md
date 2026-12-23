@@ -13,6 +13,7 @@ Features
 - Save Playlist: Save your playlist to a text file.
 - Edit Playlist: Add new songs or remove existing ones.
 - Interactive Menu: Keep using the available options until you choose to quit.
+- Load Playlist: Automatically load a previously saved playlist when the program starts.
 
 How to Run
 
